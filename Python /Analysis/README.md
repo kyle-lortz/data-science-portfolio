@@ -1,32 +1,45 @@
-\# Nobel Prize Winners — Exploratory Data Analysis
+🥇 Nobel Prize Winners — Exploratory Data Analysis 🥇
+---
 
-\*\*Overview:\*\* An exploratory analysis of historical Nobel Prize laureates using Python to uncover trends across prize categories, demographics, birth countries, and shifts over time.
+**Overview:** An exploratory analysis of historical Nobel Prize laureates using Python to uncover trends across prize categories, demographics, birth countries, and shifts over time.
 
-## Tools &amp; Methods
+---
 
-\* \*\*Language &amp; Libraries:\*\* Python, Pandas, NumPy, Matplotlib, Seaborn \* \*\*Techniques:\*\* Data Cleaning, Grouping &amp; Aggregation, Time-Series Trends, Data Visualization \* \*\*Dataset:\*\* Nobel Prize Winners dataset (Src-nobel.csv)
+📁 **Tools &amp; Methods** 📁
 
-\## Key Questions Explored 
+***Language &amp; Libraries:*** Python, Pandas, NumPy, Matplotlib, Seaborn 
 
-Which countries and institutions have produced the most laureates over time? 
+***Techniques:*** Data Cleaning, Grouping &amp; Aggregation, Time-Series Trends, Data Visualization 
 
-How has the gender and age distribution of winners shifted across decades and categories? 
+***Dataset:*** Nobel Prize Winners dataset (Src-nobel.csv)
 
-Which categories (Physics, Chemistry, Medicine, Literature, Peace, Economics) show the strongest demographic or geographic trends?
+---
 
-\##Key Findings 
+❔ **Key Questions Explored** ❔
 
-Finding 1 - Geography: Most common birth country of Nobel Prize Winners ~ United States of America
+-> Which countries and institutions have produced the most laureates over time? 
 
-Finding 2 - Demographics: Gender with the Most Nobel Winners is Male
+-> How has the gender and age distribution of winners shifted across decades and categories? 
 
-\## Visuals
+---
 
-Visual-High-Female-Proportion :  Graph of Women winners across categories over the decades
+🟰 **Key Findings** 🟰
 
-Visual-US-Born-Prize-Winners : Line Graph of US winners across the decades
+1) Finding 1 - Geography: Most common birth country of Nobel Prize Winners ~ United States of America
 
-## Project Files
+2) Finding 2 - Demographics: Gender with the Most Nobel Winners is Male
+
+---
+
+🖼️ **Visuals** 🖼️
+
+1) Visual-High-Female-Proportion :  Graph of Women winners across categories over the decades
+
+2) Visual-US-Born-Prize-Winners : Line Graph of US winners across the decades
+
+---
+
+🗃️**Project Files** 🗃️
 
 Nobel Prize Winner Analyasis.ipynb - Notebook housing code of analysis
 
