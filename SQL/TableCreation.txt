@@ -1,0 +1,785 @@
+DROP TABLE OrderItem;
+DROP TABLE VendorProduct;
+DROP TABLE ProductTable;
+DROP TABLE OrderTable;
+DROP TABLE CustomerTable;
+DROP TABLE Vendor;
+DROP TABLE Supplier;
+
+						/* CREATE TABLES LIST */
+
+CREATE TABLE CustomerTable (
+	  sdCustomerID Number(3,0) NOT NULL
+	, customerEmailAddress VarChar2(120) NOT NULL
+	, customerFirstName VarChar2(25) NOT NULL
+	, customerLastName VarChar2(50) NOT NULL
+	, customerStreetAddress VarChar2(100) NOT NULL
+	, customerCity VarChar2(50) NOT NULL
+	, customerState VarChar2(2) NOT NULL
+	, customerZip VarChar2(5) NOT NULL
+);
+
+CREATE TABLE Supplier (
+	  sdSupplierID Number(3,0) NOT NULL
+	, supplierName VarChar2(100) NOT NULL
+	, supplierStreetAddress VarChar2(100) NOT NULL
+	, supplierCity VarChar2(25) NOT NULL
+	, supplierState VarChar2(2) NOT NULL
+	, supplierZip VarChar2(5) NOT NULL
+);
+
+CREATE TABLE Vendor (
+	  sdVendorID Number(3,0) NOT NULL
+	, vendorName VarChar2(100) NOT NULL
+	, vendorStreetAddress VarChar2(100) NOT NULL
+	, vendorCity VarChar2(25) NOT NULL
+	, vendorState VarChar2(2) NOT NULL
+	, vendorZip VarChar2(5) NOT NULL
+	, vendorEmailAddress VarChar2(120) NOT NULL
+	, vendorPhone VarChar2(10) NOT NULL
+);
+
+CREATE TABLE ProductTable (
+	  sdProductID Number(3,0) NOT NULL
+	, productName VarChar2 (200) NOT NULL
+	, sdSupplierID  Number(3,0) NOT NULL
+);
+
+CREATE TABLE VendorProduct (
+	  sdVendorProductID Number(3,0) NOT NULL
+	, sdVendorID Number(3,0) NOT NULL
+	, sdProductID Number(3,0) NOT NULL
+	, quantityOnHand Number(3,0) 
+	, vendorProductPrice number(6,2) NOT NULL
+);
+
+CREATE TABLE OrderTable (
+	  sdOrderID Number(3,0) NOT NULL
+	, sdCustomerID Number(3,0) NOT NULL
+	, orderDateTime Date NOT NULL
+	, subTotal Number(6,2) NOT NULL
+	, taxAmount Number(6,2) NOT NULL
+	, shippingCost Number(6,2) NOT NULL
+	, orderTotal Number(6,2) NOT NULL
+);
+
+CREATE TABLE OrderItem (
+	  sdOrderID Number(3,0) NOT NULL
+	, sdVendorProductID Number(3,0) NOT NULL
+	, quantity NumbeR(3,0) NOT NULL
+);
+
+						/*CREATE PRIMARY KEYS*/
+
+ALTER TABLE CustomerTable
+ADD CONSTRAINT PK_CustomerTable
+Primary Key (sdCustomerID);
+
+ALTER TABLE Supplier
+ADD CONSTRAINT PK_Supplier
+Primary Key (sdSupplierID);
+
+ALTER TABLE Vendor
+ADD CONSTRAINT PK_Vendor
+Primary Key (sdVendorID);
+
+ALTER TABLE ProductTable
+ADD CONSTRAINT PK_ProductTable
+Primary Key (sdProductID);
+
+ALTER TABLE VendorProduct
+ADD CONSTRAINT PK_VendorProduct
+Primary Key (sdVendorProductID);
+
+ALTER TABLE OrderTable
+ADD CONSTRAINT PK_OrderTable
+Primary Key (sdOrderID); 
+
+ALTER TABLE OrderItem
+ADD CONSTRAINT PK_OrderItme
+Primary Key (sdOrderID, sdVendorProductID);
+
+						/*CREATE FOREIGN KEYS*/
+
+ALTER TABLE ProductTable
+ADD CONSTRAINT FK_ProductTable_sdSupplier_ID
+Foreign Key (sdSupplierID) REFERENCES Supplier (sdSupplierID);
+
+ALTER TABLE VendorProduct
+ADD CONSTRAINT FK_VendorProduct_sdVendor_ID
+Foreign Key (sdVendorID) REFERENCES Vendor (sdVendorID);
+
+ALTER TABLE VendorProduct
+ADD CONSTRAINT FK_VendorProduct_sdProduct_ID
+Foreign Key (sdProductID) REFERENCES ProductTable (sdProductID);
+
+ALTER TABLE OrderTable
+ADD CONSTRAINT FK_OrderTable_sdCustomerID
+Foreign Key (sdCustomerID) REFERENCES CustomerTable (sdCustomerID); 
+
+ALTER TABLE OrderItem
+ADD CONSTRAINT FK_OrderItem_sdOrderID
+Foreign Key (sdOrderID) REFERENCES OrderTable(sdOrderID);
+
+ALTER TABLE OrderItem
+ADD CONSTRAINT FK_OrderItem_sdVendorProductID
+Foreign Key (sdVendorProductID) REFERENCES VendorProduct (sdVendorProductID);
+
+
+						/*INSERT DATA CustomerTable*/
+
+INSERT INTO CustomerTable
+(sdCustomerID, customerEmailAddress, customerFirstName, customerLastName, customerStreetAddress, customerCity, customerState, customerZip)
+VALUES
+('1', 'donette.foller@cox.net', 'Donette', 'Foller', '34 Center St', 'Hamilton', 'OH', '45011');
+
+INSERT INTO CustomerTable
+(sdCustomerID, customerEmailAddress, customerFirstName, customerLastName, customerStreetAddress, customerCity, customerState, customerZip)
+VALUES
+('2', 'mroyster@royster.com', 'Maryann', 'Royster', '74 S Westgate St', 'Albany', 'NY', '12204');
+
+INSERT INTO CustomerTable
+(sdCustomerID, customerEmailAddress, customerFirstName, customerLastName, customerStreetAddress, customerCity, customerState, customerZip)
+VALUES
+('3', 'ernie_stenseth@aol.com', 'Ernie', 'Stenseth', '45 E Liberty St', 'Ridgefield Park', 'NJ', '07660');
+
+INSERT INTO CustomerTable
+(sdCustomerID, customerEmailAddress, customerFirstName, customerLastName, customerStreetAddress, customerCity, customerState, customerZip)
+VALUES
+('4', 'jina_briddick@briddick.com', 'Jina', 'Briddick', '38938 Park Blvd', 'Boston', 'MA', '02128');
+
+INSERT INTO CustomerTable
+(sdCustomerID, customerEmailAddress, customerFirstName, customerLastName, customerStreetAddress, customerCity, customerState, customerZip)
+VALUES
+('5', 'sabra@uyetake.org', 'Sabra', 'Uyetake', '988389 Hawthorne Blvd #6101', 'Columbia', 'SC', '29201');
+
+INSERT INTO CustomerTable
+(sdCustomerID, customerEmailAddress, customerFirstName, customerLastName, customerStreetAddress, customerCity, customerState, customerZip)
+VALUES
+('6', 'brhym@rhym.com', 'Bobbye', 'Rhym', '30 W 80th St #1995', 'San Carlos', 'CA', '94070');
+
+INSERT INTO CustomerTable
+(sdCustomerID, customerEmailAddress, customerFirstName, customerLastName, customerStreetAddress, customerCity, customerState, customerZip)
+VALUES
+('7', 'viva.toelkes@gmail.com', 'Viva', 'Toelkes', '4284 Dorigo Ln', 'Chicago', 'IL', '60647');
+
+INSERT INTO CustomerTable
+(sdCustomerID, customerEmailAddress, customerFirstName, customerLastName, customerStreetAddress, customerCity, customerState, customerZip)
+VALUES
+('8', 'dominque.dickerson@dickerson.org', 'Dominque', 'Dickerson', '69 Marquette Ave', 'Hayward', 'CA', '94545');
+
+INSERT INTO CustomerTable
+(sdCustomerID, customerEmailAddress, customerFirstName, customerLastName, customerStreetAddress, customerCity, customerState, customerZip)
+VALUES
+('9', 'latrice.tolfree@hotmail.com', 'Latrice', 'Tolfree', '81 Norris Ave #525', 'Ronkonkoma', 'NY', '11779');
+
+INSERT INTO CustomerTable
+(sdCustomerID, customerEmailAddress, customerFirstName, customerLastName, customerStreetAddress, customerCity, customerState, customerZip)
+VALUES
+('10', 'stephaine@cox.net', 'Stephanie', 'Vinning', '3717 Hamann Industrial Pky', 'San Francisco', 'CA', '94104');
+
+					/*INSERT DATA Supplier*/
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('1', 'Printing Dimensions', '34 Center St', 'Hamilton', 'OH', '45011');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('2', 'Franklin Peters Inc', '74 S Westgate St', 'Albany', 'NY', '12204');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('3', 'Knwz Products', '45 E Liberty St', 'Ridgefield Park', 'NJ', '07660');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('4', 'Grace Pastries Inc', '38938 Park Blvd', 'Boston', 'MA', '02128');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('5', 'Lowy Products and Service', '98839 Hawthorne Blvd #6101', 'Columbia', 'SC', '29201');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('6', 'Smits, Patricia Garity', '30 W 80th St #1995', 'San Carlos', 'CA', '94070');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('7', 'Mark Iv Press', '4284 Dorigo Ln', 'Chicago', 'IL', '60647');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('8', 'E A I Electronic Assocs Inc', '69 Marquette Ave', 'Hayward', 'CA', '94545');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('9', 'United Product Lines', '81 Norris Ave #525', 'Ronkonkoma', 'NY', '11779');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('10', 'Birite Foodservice', '3717 Hamann Industrial Pky', 'San Francisco', 'CA', '94104');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('11', 'Roberts Supply Co Inc', '8429 Miller Rd', 'Pelham', 'NY', '10803');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('12', 'Harris Corporation', '4 Iwaeana St', 'Baltimore', 'MD', '21202');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('13', 'Armon Communications', '80312 W 32nd St', 'Conroe', 'TX', '77301');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('14', 'Tipiak Inc', '9 State Highway 57 #22', 'Jersey City', 'NJ', '07306');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('15', 'Sportmaster International', '6 Sunrise Ave', 'Utica', 'NY', '13501');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('16', 'Acme Supply Co', '1953 Telegraph Rd', 'Saint Joseph', 'MO', '64504');
+
+INSERT INTO Supplier
+(sdSupplierID, supplierName, supplierStreetAddress, supplierCity, supplierState, supplierZip)
+VALUES
+('17', 'Warehouse Office '||chr(38) ||' Paper Prod', '61556 W 20th Ave', 'Seattle', 'WA', '98104');
+
+					/*INSERT DATA ProductTable*/
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('1', 'White Weber State University Women''s Tank Top', '1');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('2', 'Black Weber State University Women''s Hooded Sweatshirt', '2');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('3', 'Steel Grey Weber State University Women''s Cropped Short Sleeve T-Shirt', '3');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('4', 'Yellow Weber State University 16 oz. Tumbler', '5');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('5', 'Weber State University Academic Year Planner', '17');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('6', 'White Weber State University Orbiter Pen', '6');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('7', 'Silver Weber State University Wildcats Keytag', '7');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('8', 'Silver Weber State University Money Clip', '16');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('9', 'Weber State University Rain Poncho', '9');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('10', 'Weber State University Crew Neck Sweatshirt', '2');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('11', 'Weber State University Lip Balm', '10');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('12', 'Weber State University Alumni T-Shirt', '12');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('13', 'Weber State University Dad Short Sleeve T-Shirt', '13');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('14', 'Weber State University Volleyball Short Sleeve T-Shirt', '14');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('15', 'Weber State University Wildcats Rambler 20 oz. Tumbler', '15');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('16', 'Weber State University OtterBox iPhone 7/8 Symmetry Series Case', '8');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('17', 'Weber State University Wildcats State Decal', '17');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('18', 'Weber State University Mom Decal', '1');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('19', 'Weber State University Wildcats Decal', '1');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('20', 'Weber State University Putter Cover', '9');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('21', 'Weber State University Jersey', '2');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('22', 'Weber State University Crew Socks', '16');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('23', 'Weber State University Short Sleeve T-Shirt', '16');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('24', 'Weber State University .75L Camelbak Bottle', '3');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('25', 'Weber State University Boys'' Tri-Blend Short Sleeve T-Shirt', '4');
+
+INSERT INTO ProductTable
+(sdProductID, ProductName, sdSupplierID)
+VALUES
+('26', 'Weber State University Coaches Hat', '11');
+
+						/*INSERT DATA Vendor*/
+INSERT INTO Vendor
+(sdVendorID, vendorName, vendorStreetAddress, vendorCity, vendorState, vendorZip, vendorEmailAddress, vendorPhone)
+VALUES
+('1', 'Eagle Software Inc', '5384 Southwyck Blvd', 'Douglasville' ,'GA', '30135', 'info@eaglesoftwareinc.com', '7705078791');
+
+INSERT INTO Vendor
+(sdVendorID, vendorName, vendorStreetAddress, vendorCity, vendorState, vendorZip, vendorEmailAddress, vendorPhone)
+VALUES
+('2', 'Art Crafters', '703 Beville Rd', 'Opa Locka' ,'FL', '33054', '	support@artcrafters.com', '3056709628');
+
+INSERT INTO Vendor
+(sdVendorID, vendorName, vendorStreetAddress, vendorCity, vendorState, vendorZip, vendorEmailAddress, vendorPhone)
+VALUES
+('3', 'Burton '||chr(38)||' Davis', '70 Mechanic St', 'Northridge' ,'CA', '91325', 'helpdesk@burtondavis.com', '8188644875');
+
+INSERT INTO Vendor
+(sdVendorID, vendorName, vendorStreetAddress, vendorCity, vendorState, vendorZip, vendorEmailAddress, vendorPhone)
+VALUES
+('4', 'Jets Cybernetics', '99586 Main St', 'Dallas' ,'TX', '75207', '	info@jetscybernetics.com', '2144822825');
+
+INSERT INTO Vendor
+(sdVendorID, vendorName, vendorStreetAddress, vendorCity, vendorState, vendorZip, vendorEmailAddress, vendorPhone)
+VALUES
+('5', 'Professionals Unlimited', '66697 Park Pl #3224', 'Riverton' ,'WY', '82501', 'inquiry@professionalsunlimited.com', '3073427795');
+
+INSERT INTO Vendor
+(sdVendorID, vendorName, vendorStreetAddress, vendorCity, vendorState, vendorZip, vendorEmailAddress, vendorPhone)
+VALUES
+('6', 'Linguistic Systems Inc', '506 S Hacienda Dr', 'Atlantic City' ,'NJ', '08401', 'help@linguisticsystemsinc.com', '6092283526');
+
+INSERT INTO Vendor
+(sdVendorID, vendorName, vendorStreetAddress, vendorCity, vendorState, vendorZip, vendorEmailAddress, vendorPhone)
+VALUES
+('7', 'Price Business Services', '7 West Ave #1', 'Palatine' ,'IL', '60067', 'support@pricebusinessservices.com', '8472221374');
+
+INSERT INTO Vendor
+(sdVendorID, vendorName, vendorStreetAddress, vendorCity, vendorState, vendorZip, vendorEmailAddress, vendorPhone)
+VALUES
+('8', 'Mitsumi Electronics Corp', '9677 Commerce Dr', 'Richmond' ,'VA', '23219', 'support@mitsumielectronicscorp.com', '8045505097');
+
+INSERT INTO Vendor
+(sdVendorID, vendorName, vendorStreetAddress, vendorCity, vendorState, vendorZip, vendorEmailAddress, vendorPhone)
+VALUES
+('9', 'Sidewinder Products Corp', '6573 Lincoln Blvd', 'York' ,'PA', '17404', 'helpdesk@sidewinderproductscorp.com', '7178093119');
+
+INSERT INTO Vendor
+(sdVendorID, vendorName, vendorStreetAddress, vendorCity, vendorState, vendorZip, vendorEmailAddress, vendorPhone)
+VALUES
+('10', 'Circuit Solution Inc', '39 Moccasin Dr', 'San Francisco' ,'CA', '94104', 'answers@circuitsolutioninc.com', '4154111775');
+
+						/*INSERT DATA VendorProduct*/
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('1', '1', '2', '12', '48.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('2', '2','4', '16', '42.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('3', '3', '9', '25', '5.95');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('4', '4', '12', '7', '19.95');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('5', '5', '12', '7', '19.95');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('6', '6', '17', '8', '6.95');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('7', '7', '20', '24', '25.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('8', '8', '22', '15', '18.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('9', '9', '23', '23', '30.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('10', '10', '25', '11', '15.99');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('11', '1', '26', '11', '25.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('12', '2', '2', '15', '48.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('13', '3', '4', '18', '42.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('14', '4', '9', '16', '5.95');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('15', '5', '12', '17', '19.95');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('16', '6', '14', '22', '19.95');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('17', '7', '17', '14', '6.95');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('18', '8', '20', '8', '25.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('19', '9', '22', '22', '18.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('20', '10', '23', '20', '30.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('21', '1', '25', '6', '15.99');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('22', '2', '26', '22', '25.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('23', '3', '2', '16', '48.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('24', '4', '4', '9', '42.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('25', '5', '9', '15', '5.95');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('26', '6', '12', '20', '19.95');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('27', '7', '14', '9', '19.95');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('28', '8', '17', '23', '6.95');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('29', '9', '20', '14', '25.00');
+
+INSERT INTO VendorProduct
+(sdVendorProductID, sdVendorID, sdProductID, quantityOnHand, vendorProductPrice)
+VALUES
+('30', '10', '22', '16', '18.00');
+
+					/*INSERT DATA OrderTable*/
+
+INSERT INTO OrderTable
+(sdOrderID, sdCustomerID, orderDateTime, subTotal, taxAmount, shippingCost, orderTotal)
+VALUES
+('1', '1', To_Date('Feb 14 2023 07:18 AM', 'Mon DD YYYY HH:MI AM'), '59.90', '3.44', '3.94', '67.28');
+
+INSERT INTO OrderTable
+(sdOrderID, sdCustomerID, orderDateTime, subTotal, taxAmount, shippingCost, orderTotal)
+VALUES
+('2', '2', To_Date('Feb 18 2023 05:54 AM', 'Mon DD YYYY HH:MI AM'), '63.70', '2.55', '14.28', '80.53');
+
+INSERT INTO OrderTable
+(sdOrderID, sdCustomerID, orderDateTime, subTotal, taxAmount, shippingCost, orderTotal)
+VALUES
+('3', '3', To_Date('Jan 19 2023 10:03 AM', 'Mon DD YYYY HH:MI AM'), '65.85', '4.37', '24.53', '94.75');
+
+INSERT INTO OrderTable
+(sdOrderID, sdCustomerID, orderDateTime, subTotal, taxAmount, shippingCost, orderTotal)
+VALUES
+('4', '4', To_Date('Jan 21 2023 08:26 AM', 'Mon DD YYYY HH:MI AM'), '186.00', '10.42', '9.55', '205.97');
+
+INSERT INTO OrderTable
+(sdOrderID, sdCustomerID, orderDateTime, subTotal, taxAmount, shippingCost, orderTotal)
+VALUES
+('5', '5', To_Date('Jan 14 2023 09:16 AM', 'Mon DD YYYY HH:MI AM'), '46.85', '2.81', '6.77', '56.43');
+
+INSERT INTO OrderTable
+(sdOrderID, sdCustomerID, orderDateTime, subTotal, taxAmount, shippingCost, orderTotal)
+VALUES
+('6', '6', To_Date('Feb 24 2023 08:14 AM', 'Mon DD YYYY HH:MI AM'), '73.80', '4.43', '3.08', '81.31');
+
+INSERT INTO OrderTable
+(sdOrderID, sdCustomerID, orderDateTime, subTotal, taxAmount, shippingCost, orderTotal)
+VALUES
+('7', '7', To_Date('Jan 03 2023 8:49 PM', 'Mon DD YYYY HH:MI AM'), '111.99', '7.00', '5.90', '124.89');
+
+INSERT INTO OrderTable
+(sdOrderID, sdCustomerID, orderDateTime, subTotal, taxAmount, shippingCost, orderTotal)
+VALUES
+('8', '8', To_Date('Feb 17 2023 10:36 AM', 'Mon DD YYYY HH:MI AM'), '39.90', '2.39', '25.50', '67.79');
+
+INSERT INTO OrderTable
+(sdOrderID, sdCustomerID, orderDateTime, subTotal, taxAmount, shippingCost, orderTotal)
+VALUES
+('9', '9', To_Date('Feb 16 2023 01:54 AM', 'Mon DD YYYY HH:MI AM'), '41.80', '1.67', '18.04', '61.51');
+
+INSERT INTO OrderTable
+(sdOrderID, sdCustomerID, orderDateTime, subTotal, taxAmount, shippingCost, orderTotal)
+VALUES
+('10', '10', To_Date('Jan 24 2023 02:50 AM', 'Mon DD YYYY HH:MI AM'), '48.00', '2.88', '21.17', '72.05');
+
+INSERT INTO OrderTable
+(sdOrderID, sdCustomerID, orderDateTime, subTotal, taxAmount, shippingCost, orderTotal)
+VALUES
+('11', '3', To_Date('Jan 08 2023 10:28 PM', 'Mon DD YYYY HH:MI AM'), '31.85', '2.11', '13.73', '47.69');
+
+INSERT INTO OrderTable
+(sdOrderID, sdCustomerID, orderDateTime, subTotal, taxAmount, shippingCost, orderTotal)
+VALUES
+('12', '8', To_Date('Jan 20 2023 04:24 PM', 'Mon DD YYYY HH:MI AM'), '80.95', '4.05', '9.00', '94.00');
+
+					/*INSERT DATA OrderItem*/
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('1', '1', '1');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('1', '3', '2');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('2', '14', '4');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('2', '16', '2');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('3', '23', '1');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('3', '25', '3');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('4', '11', '3');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('4', '29', '3');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('4', '30', '2');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('5', '27', '2');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('5', '28', '1');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('6', '3', '4');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('6', '29', '2');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('7', '12', '2');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('7', '21', '1');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('8', '16', '2');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('9', '25', '4');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('9', '30', '1');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('10', '1', '1');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('11', '14', '2');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('11', '16', '1');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('12', '3', '1');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('12', '7', '2');
+
+INSERT INTO OrderItem
+(sdOrderID, sdVendorProductID, quantity)
+VALUES
+('12', '11', '1');

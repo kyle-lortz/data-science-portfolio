@@ -1,0 +1,59 @@
+1. 	SELECT CustFirstName, CustLastName
+	FROM Customer
+	ORDER BY CustLastName, CustFirstName;
+
+
+2.	SELECT EmpFirstName, EmpLastName
+	FROM Employee
+	WHERE EmpLastName like 'J%'
+	ORDER BY EmpLastName, EmpFirstName;
+
+
+3. 	SELECT CustNo AS "Customer", CustFirstName||' '||CustLastName AS FullName, CustCity AS City, CustState AS ST, 		CustZip as "Zip"
+	FROM Customer
+	WHERE CustCity = 'Seattle'
+	AND CustState = 'WA'
+	ORDER BY CustZip, FullName;
+
+
+4.	SELECT ProdNo, ProdName AS "Product Name", ProdMfg AS Manufacturer, ProdPrice AS Price
+	FROM Product
+	WHERE ProdPrice > 50.00
+	ORDER BY ProdPrice DESC;
+
+
+5. 	SELECT EmpFirstName||' '||EmpLastName As EMPLOYEENAME, EmpPhone AS Phone, EmpCommRate AS Commission
+	FROM Employee
+	WHERE EmpCommRate >= 0.02
+	and EmpCommRate <= 0.04
+	ORDER BY EmpCommRate, EmpPhone;
+
+
+6. 	SELECT OrdNo, CustNo AS Customer, EmpNo as Employee, OrdName AS Recipient, OrdCity AS City, OrdState AS ST
+	FROM OrderTbl
+	WHERE OrdCity = 'Seattle'
+	or OrdCity = 'Denver'
+	ORDER BY OrdNo;
+
+
+7.	SELECT OrdNo AS Order, ProdNo AS Product, Qty as Quantity
+	FROM OrdLine
+	WHERE Qty IN (3,5,10)
+	ORDER BY QTY DESC, OrdNo;
+
+
+8.	SELECT OrdNo, OrdDate AS ORDERDATE, OrdName AS RECIPIENT, OrdStreet AS STREET, OrdCity AS CITY, OrdState AS ST
+	FROM OrderTbl
+	WHERE OrdName like '%y%'
+	ORDER BY OrdNo;
+
+
+9.	SELECT ProdNo, ProdName AS ProductName, ProdMfg AS Manufacturer, ProdPrice AS Price, ProdNextShipDate AS Shipdate
+	FROM Product
+	WHERE ProdNextShipDate IS NOT NULL
+	ORDER BY ProdPrice;
+
+
+10.	SELECT DISTINCT OrdCity
+	FROM OrderTbl
+	ORDER BY OrdCity;

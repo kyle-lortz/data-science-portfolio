@@ -1,0 +1,195 @@
+/*1*/ 
+	SELECT DISTINCT firstName, lastName, TO_CHAR(admissionDate, 'Mon DD YYYY HH:MI AM') as DateAdmitted, streetAddress, city, state, zip, assignmentNumber, description
+	FROM Students s
+	INNER JOIN Registration r
+	ON s.studentID = r.studentID
+	INNER JOIN AssignmentScore a
+	ON r.studentID = a.studentID AND r.sectionID = a.sectionID
+	INNER JOIN AssignmentCode ac
+	ON a.assignmentTypeID = ac.assignmentTypeID
+	WHERE description = 'Homework'
+	AND assignmentNumber = 1
+	AND admissionDate =
+		(SELECT MIN(admissionDate)
+		 FROM Students s
+    		INNER JOIN Registration r
+		ON s.studentID = r.studentID
+   		 INNER JOIN AssignmentScore a
+    		ON r.studentID = a.studentID AND r.sectionID = a.sectionID
+    		INNER JOIN AssignmentCode ac
+   		 ON a.assignmentTypeID = ac.assignmentTypeID
+   		 WHERE description = 'Homework'
+   		 AND assignmentNumber = 1)
+		ORDER BY lastName, firstName;
+
+/*2*/
+
+	SELECT subjectDescription, subjectCode, courseNumber, capacity, courseTitle
+	FROM Sections sec
+	INNER JOIN Courses c
+	ON sec.courseID = c.courseID
+	WHERE sectionStartDate =
+   	 	(SELECT Min(sectionStartDate)
+    		 FROM Sections)
+	ORDER BY subjectCode, courseNumber;
+
+/*3*/
+	SELECT SUM(capacity) AS TotalCapacity, subjectCode, courseNumber, courseTitle
+	FROM Sections sec
+	JOIN Courses c
+	ON sec.courseID = c.courseID
+	WHERE subjectCode = 'NET'
+	GROUP BY subjectCode, courseNumber, courseTitle
+	HAVING SUM(capacity) >
+   		 (SELECT AVG(capacity)
+    		FROM Sections sec
+    		INNER JOIN Courses c
+   		 ON sec.courseID = c.courseID
+    		WHERE subjectCode = 'NET')
+	ORDER BY TotalCapacity DESC, subjectCode, courseNumber DESC;
+
+/*4*/ 
+	SELECT s.studentID, firstName, lastName, city, state, zip, COUNT(*) AS NumNetCourses
+	FROM Students s
+	INNER JOIN Registration r
+	ON s.studentID = r.studentID
+	INNER JOIN Sections sec
+	ON r.sectionID = sec.sectionID
+	INNER JOIN Courses c
+	ON sec.courseID = c.courseID
+	WHERE subjectCode = 'NET'
+	GROUP BY s.studentID, firstName, lastName, city, state, zip
+	HAVING COUNT(*) = 
+		(SELECT MAX(NumCourses) 
+		FROM
+			(SELECT COUNT(*) AS NumCourses, studentID
+			FROM 
+				(SELECT DISTINCT studentID, c.courseID
+				FROM Registration r
+				INNER JOIN Sections sec
+				ON r.sectionID = sec.sectionID
+				INNER JOIN Courses c
+				ON sec.courseID = c.courseID
+				WHERE subjectCode = 'NET')
+				GROUP BY studentID))
+				ORDER BY studentID;
+
+/*5*/ 
+	SELECT city, state, COUNT(*) AS NumSections
+	FROM Professors p
+	INNER JOIN Sections sec
+	ON p.professorID = sec.professorID
+	INNER JOIN Courses c
+	ON sec.courseID = c.courseID
+	WHERE subjectCode = 'WEB'
+    	GROUP BY city, state
+    	HAVING COUNT(*) = 
+    		(SELECT MAX(NumSections)
+    		 FROM
+        		(SELECT city, state, COUNT(*) AS NumSections
+           		 FROM Professors p
+            		 INNER JOIN Sections sec
+            		 ON p.professorID = sec.professorID
+           		 INNER JOIN Courses c
+          		 ON sec.courseID = c.courseID
+           		 WHERE subjectCode = 'WEB'
+           		 GROUP BY city, state))
+	ORDER BY city, state;
+
+/*6*/ 
+	SELECT zip, city, state ,COUNT(*) AS NumStudents
+        FROM
+            (SELECT DISTINCT r.studentID, zip, city, state
+            FROM Registration r
+            INNER JOIN Students s
+            ON r.studentID = s.studentID
+            WHERE state = 'CO')
+        GROUP BY zip, city, state
+        HAVING COUNT(*) >
+     		(SELECT AVG(NumStudents)
+    		 FROM
+        		(SELECT zip, city, state ,COUNT(*) AS NumStudents
+        			FROM
+            			(SELECT DISTINCT r.studentID, zip, city, state
+           			 FROM Registration r
+            			 INNER JOIN Students s
+            			 ON r.studentID = s.studentID
+            			 WHERE state = 'CO')
+        			 GROUP BY zip, city, state))
+	ORDER BY NumStudents DESC, zip, city, state;
+
+/*7*/
+	SELECT DISTINCT s.studentID, firstName, lastName, streetAddress, city, state
+	FROM Students s
+	INNER JOIN Registration r
+	ON s.studentID = r.studentID
+	INNER JOIN Sections sec
+	ON r.sectionID = sec.sectionID
+	INNER JOIN Courses c
+	ON sec.courseID = c.courseID
+	WHERE subjectCode = 'WEB'
+	AND s.studentID NOT IN
+   	 	(SELECT DISTINCT studentID
+   	 	 FROM Registration r
+   	 	 INNER JOIN Sections sec
+   	  	ON r.sectionID = sec.sectionID
+   	  	INNER JOIN Courses c
+   	 	 ON sec.courseID = c.courseID
+   	 	 WHERE subjectCode IN ('CS', 'NET'))
+	ORDER BY lastName, firstName;
+
+/*8*/
+	SELECT firstName, lastName, subjectCode, courseNumber, COUNT(*) AS NumAssignments, courseTitle
+	FROM Students s
+	INNER JOIN Registration r
+	ON s.studentID = r.studentID
+	INNER JOIN Sections sec
+	ON r.sectionID = sec.sectionID
+	INNER JOIN Courses c
+	ON sec.courseID = c.courseID
+	INNER JOIN AssignmentScore a
+	ON r.studentID = a.studentID AND r.sectionID = a.sectionID
+	WHERE score >= 90
+	GROUP BY firstName, lastName, subjectCode, courseNumber, courseTitle
+	HAVING COUNT(*) =
+		(SELECT MAX(NumAssignments)
+		FROM
+        	(SELECT studentID, sectionID, COUNT(*) AS NumAssignments
+        	FROM AssignmentScore
+        	WHERE score >= 90
+        	GROUP BY studentID, sectionID))
+		ORDER BY subjectcode, courseNumber, lastName, firstName;
+    
+
+/*9*/ 
+	SELECT sec.sectionID, capacity, COUNT(*) AS Enrolled, subjectCode, courseNumber, courseTitle
+	FROM Sections sec
+	INNER JOIN Registration r
+	ON sec.sectionID = r.sectionID 
+	INNER JOIN Courses c
+	ON sec.courseID = c.courseID
+	GROUP BY sec.sectionID, capacity, subjectCode, courseNumber, courseTitle
+	HAVING COUNT(*) >= capacity 
+	ORDER BY capacity DESC, subjectCode, courseNumber;
+
+/*10*/ 	
+	SELECT DISTINCT firstName, lastName, city, state, zip, Phone
+	FROM Students s
+	INNER JOIN Registration r
+	ON s.studentID = r.studentID
+	INNER JOIN Sections sec
+	ON r.sectionID = sec.sectionID
+	INNER JOIN Courses c
+	ON sec.courseID = c.courseID
+	WHERE subjectCode = 'CS'
+	AND s.studentID IN
+    		(SELECT DISTINCT studentID
+   		 FROM Registration r
+    		 INNER JOIN sections sec
+   		 ON r.sectionID = sec.sectionID
+   		 INNER JOIN Courses c
+    		 ON sec.courseID = c.courseID
+   		 WHERE subjectCode IN ('CHNS','FRCH','GRMN','ITLN','JPNS','PTGS','SPAN'))
+	ORDER BY state, city, lastName, firstName;
+
+

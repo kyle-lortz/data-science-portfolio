@@ -1,0 +1,98 @@
+/*1*/ 
+	SELECT To_Char(AVG(tuitionBalance), '9999.99') AS Balance, state
+	FROM Students
+   	GROUP BY state
+	ORDER BY Balance DESC;
+	
+/*2*/
+	SELECT  To_Char(registrationDate, 'Month') AS RegMonth, COUNT(*) AS NumStudents
+	FROM Registration 
+	GROUP BY To_Char(registrationDate, 'Month'),
+        	 To_Char(registrationDate, 'MM')
+	ORDER BY NumStudents, To_Char(registrationDate, 'MM');
+
+/*3*/
+	 SELECT BuildingName, TO_Char(AVG(capacity),'99.999') AS Average, MIN(Capacity) AS Lowest, MAX(capacity)AS Highest
+	FROM Sections sec
+	INNER JOIN Locations l
+	ON sec.locationID = l.locationID
+	INNER JOIN Buildings b
+	ON l.Building = b.Building
+   	WHERE BuildingName like 'M%'
+    	OR BuildingName like 'S%'
+	GROUP BY BuildingName
+    	ORDER BY BuildingName;
+
+/*4*/ 
+	SELECT state, COUNT(*) AS NumStudents
+	FROM Students
+   	 GROUP BY state
+    	HAVING NumStudents >= 110
+   	 ORDER BY NumStudents DESC, state;
+
+/*5*/
+	SELECT COUNT(*) AS NumSections, c.courseID, subjectCode, courseNumber, courseTitle
+	FROM Courses c
+	INNER JOIN Sections sec
+    	ON c.courseID = sec.courseID
+	GROUP BY c.courseID, c.subjectCode, c.courseNumber, c.courseTitle
+    	HAVING NumSections > 19
+    	ORDER BY Numsections DESC, courseID;
+
+/*6*/
+	SELECT Count(*) AS NumStudents, firstName, lastName
+	FROM Professors p
+	INNER JOIN Sections sec
+	ON p.professorID = sec.professorID
+	INNER JOIN Registration r
+	ON sec.sectionID = r.sectionID
+   	GROUP BY firstName, lastName 
+    	HAVING NumStudents > 60
+    	ORDER BY NumStudents DESC, firstName DESC;
+
+/*7*/
+	SELECT COUNT(*) AS NumSections, firstName, lastName
+	FROM Students s
+	INNER JOIN Registration r
+	ON s.studentID = r.studentID
+	GROUP BY firstName, lastName
+	HAVING NumSections >= 20
+    	ORDER BY NumSections DESC, lastName, firstName;
+	
+/*8*/
+	SELECT TO_CHAR(AVG(tuitionBalance), '9999.99') as AvgBal, COUNT(*) AS NumStudents, c.courseID, subjectCode, courseNumber, courseTitle
+	FROM Courses c
+	INNER JOIN Sections sec
+	ON c.courseID = sec.courseID
+	INNER JOIN Registration r
+	ON sec.sectionID = r.sectionID
+	INNER JOIN Students s
+	ON r.studentID = s.studentID
+	GROUP BY c.courseID, subjectCode, courseNumber, courseTitle
+    	HAVING AvgBal > 5300.00
+    	AND NumStudents >= 20
+    	ORDER BY AvgBal DESC, courseID;
+/*9*/
+	SELECT COUNT(*) AS NumSections, p.professorID, firstName, lastName, TO_Char(hireDate, 'Mon DD YYYY HH:MI AM') AS DateHired
+	FROM Professors p
+	INNER JOIN Sections sec
+	ON p.professorID = sec.professorID
+	WHERE hireDate > To_Date('Jan 01 2018 12:00 AM', 'MON DD YYYY HH:MI AM')
+	GROUP BY p.professorID, firstName, lastName, hireDate
+	HAVING COUNT(*) >= 10
+    	ORDER BY hireDate DESC, NumSections;
+	
+/*10*/ 				
+	SELECT p.professorID, firstName, lastName, TO_Char(AVG(capacity),'99.99') AS AvgCap, COUNT(*) AS NumSections
+	FROM Professors p
+	INNER JOIN Sections sec
+	ON p.professorID = sec.professorID
+	GROUP BY p.professorID, firstName, lastName
+	HAVING AvgCap > 35
+	AND NumSections > 1
+	ORDER BY NumSections, AvgCap, lastName, firstName;
+	
+	
+
+
+

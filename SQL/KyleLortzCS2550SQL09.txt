@@ -1,0 +1,182 @@
+/*1*/ 
+	SELECT b.building, buildingName, Room, subjectCode, COUNT(*) AS NumWebSections
+	FROM Buildings b
+	INNER JOIN Locations l
+	ON b.building = l.building
+	INNER JOIN Sections sec
+	ON l.locationID = sec.locationID
+	INNER JOIN Courses c 
+	ON sec.courseID = c.courseID
+	WHERE subjectCode = 'WEB'
+	AND BuildingName != 'Online Class'
+	GROUP BY b.building, buildingName, Room, subjectCode
+	HAVING COUNT(*) = 
+    (SELECT MAX(COUNT(*))
+    FROM  Buildings b
+    INNER JOIN Locations l
+    ON b.building = l.building
+    INNER JOIN Sections sec
+    ON l.locationID = sec.locationID
+    INNER JOIN Courses c 
+    ON sec.courseID = c.courseID
+    WHERE subjectCode = 'WEB'
+    AND buildingName != 'Online Class'
+    GROUP BY buildingName, room)
+	ORDER BY buildingName, building, room;
+
+/*2*/
+	SELECT DISTINCT p.firstName, p.lastName, s.firstName, s.lastName
+	FROM Students s
+	INNER JOIN Registration r
+	ON s.studentID = r.studentID
+	INNER JOIN Sections sec
+	ON r.sectionID = sec.sectionID
+	INNER JOIN Courses c
+	ON sec.courseID = c.courseID
+	INNER JOIN Professors p
+	ON sec.professorID = p.professorID
+	WHERE subjectCode = 'SPAN'
+	ORDER BY s.lastName, s.firstName, p.lastName, p.firstName;
+
+/*3*/
+	SELECT firstName, lastName, city, state, zip, 'Student' AS Title
+	FROM Students
+	WHERE lastName like 'M%s'
+	UNION
+	SELECT firstName, lastName, city, state, zip, 'Professor' AS Title
+	FROM Professors
+	WHERE lastName like 'M%s'
+	ORDER BY lastName, firstName;
+
+/*4*/ 
+	SELECT l.locationID, buildingName, b.building, room, NumSections, NumStudents
+	FROM locations l
+	INNER JOIN buildings b
+	ON l.building = b.building
+	INNER JOIN 
+    (SELECT l.locationID, COUNT(*) as NumSections
+    FROM Locations L
+    INNER JOIN Sections sec
+    ON l.locationID = sec.locationID
+    INNER JOIN Buildings b
+    ON l.building = b.building
+    INNER JOIN Courses c
+    ON sec.courseID = c.courseID
+    WHERE buildingName != 'Online Class'
+    AND subjectCode = 'CS'
+    GROUP BY l.locationID) t2
+	ON l.locationID = t2.locationID
+	INNER JOIN
+    (SELECT l.locationID, COUNT(*) AS NumStudents
+    FROM Locations l
+    INNER JOIN Buildings b
+    ON l.building = b.building
+    INNER JOIN Sections sec
+    ON l.locationID = sec.locationID
+    INNER JOIN Registration r
+    ON sec.sectionID = r.sectionID
+    INNER JOIN Courses c
+    ON sec.courseID = c.courseID
+    WHERE buildingName != 'Online Class'
+    AND subjectCode = 'CS'
+    GROUP BY l.locationID) t3
+	ON l.locationID = t3.locationID
+	ORDER BY locationID;
+
+
+/*5*/ 
+	SELECT b.building, ROUND(AVG(capacity), 3) as AvgBuildingCapacity
+	FROM Buildings b
+	INNER JOIN Locations l
+	ON b.building = l.building
+	INNER JOIN Sections sec
+	ON l.locationID = sec.locationID
+	GROUP BY b.building
+	UNION ALL
+	SELECT 'Average section capacity is ', ROUND(AVG(capacity), '3') 
+	FROM Sections 
+	ORDER BY building DESC;
+
+/*6*/ 
+	SELECT  p.professorID, firstName, lastName, city, state, NVL(NumSections, 0) AS NumSections
+	FROM Professors p
+	LEFT OUTER JOIN 
+    (SELECT professorID, COUNT(*) as NumSections
+    FROM Sections sec
+    INNER JOIN Courses c 
+    ON sec.courseID = c.courseID
+    WHERE subjectCode in ('CS','WEB','NET')
+    GROUP BY professorID) t1
+	ON p.professorID = t1.professorID
+	WHERE state = 'MT'
+	ORDER BY lastName, firstName;
+
+/*7*/
+	 SELECT b.building, buildingName, NVL(NumSections, 0) AS NumSections
+ 	FROM Buildings b
+ 	LEFT OUTER JOIN
+    (SELECT building, COUNT(*) as NumSections
+    FROM Locations l
+    INNER JOIN Sections sec
+    ON l.locationID = sec.locationID
+    INNER JOIN Courses c
+    ON sec.courseID = c.courseID 
+    WHERE subjectCode IN ('CS', 'NET', 'WEB', 'MATH', 'ENGL', 'HIST', 'ZOOL', 'ART', 'COMM', 'BSAD')
+    GROUP BY building) t1
+	ON b.building = t1.building 
+	WHERE buildingName != 'Online Class'
+	ORDER BY building;
+
+/*8*/ 
+	SELECT DISTINCT s.zip, city, NVL(NumSections, 0) AS NumSections
+	FROM Students s
+	LEFT OUTER JOIN
+   	 (SELECT zip, COUNT(*) as NumSections
+    	  FROM
+        	(SELECT DISTINCT zip, sectionID
+        	FROM Students s
+        	INNER JOIN Registration r
+        	ON s.studentID = r.studentID)
+    	  GROUP BY zip) t1
+	ON s.zip = t1.zip
+	WHERE state = 'AZ'
+	AND city = 'Phoenix'
+	ORDER BY s.zip;
+
+/*9*/ 
+	SELECT subjectCode, CourseNumber, OnlineSections, F2FSections
+	FROM Courses c
+	INNER JOIN
+    (SELECT courseID, COUNT(*) AS OnlineSections
+    FROM Sections sec
+    INNER JOIN Locations l
+    ON sec.locationID = l.locationID
+    INNER JOIN Buildings b
+    ON l.building = b.building
+    WHERE buildingName = 'Online Class'
+    GROUP BY courseID) t1
+	ON c.courseID = t1.courseID
+	INNER JOIN
+    (SELECT courseID, COUNT(*) AS F2FSections
+    FROM Sections sec
+    INNER JOIN Locations l
+    ON sec.locationID = l.locationID
+    INNER JOIN Buildings b
+    ON l.building = b.building
+    WHERE buildingName != 'Online Class'
+    GROUP BY courseID) t2
+	ON c.courseID = t2.courseID
+	WHERE subjectCode IN ('CS', 'WEB', 'NET')
+	ORDER BY subjectCode, courseNumber;
+
+/*10*/ 	
+	SELECT s.studentID , firstName, lastName, NVL(NumSections, 0) AS NumSections
+	FROM Students s
+	LEFT OUTER JOIN
+    (SELECT studentID, COUNT(*) AS NumSections
+    FROM Registration
+    GROUP BY studentID) t1
+	ON s.studentID = t1.studentID
+	WHERE state = 'ID'
+	AND city = 'Nampa'
+	ORDER BY lastName, firstName;
